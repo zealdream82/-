@@ -10,9 +10,9 @@ const formatDate = (iso: string) =>
 // 엑셀이 수식으로 실행하지 않도록 =, +, -, @ 로 시작하는 값 앞에 ' 를 붙입니다.
 const csvCell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
 
-function downloadCsv({ table, columns, rows }: LeadSection) {
+function downloadCsv({ table, dateLabel, columns, rows }: LeadSection) {
   const lines = [
-    ["접수 일시", ...columns.map(([, label]) => label)],
+    [dateLabel ?? "접수 일시", ...columns.map(([, label]) => label)],
     ...rows.map((row) => [formatDate(row.created_at), ...columns.map(([key]) => row[key] ?? "")]),
   ];
   const csv = "\uFEFF" + lines.map((line) => line.map(csvCell).join(",")).join("\r\n");
@@ -42,14 +42,14 @@ export default function Dashboard({ sections, rowLimit }: { sections: LeadSectio
         ))}
       </div>
       <div className={styles.toolbar}>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="이름, 지역, 연락처 검색" aria-label="검색" />
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="표 내용 검색" aria-label="검색" />
         <button type="button" onClick={() => downloadCsv({ ...section, rows })} disabled={!rows.length}>CSV 내려받기</button>
       </div>
       {section.total > rowLimit && <p className={styles.notice}>최근 {rowLimit.toLocaleString("ko-KR")}건만 표시합니다.</p>}
       <div className={styles.tableWrap}>
         <table>
           <thead>
-            <tr><th>접수 일시</th>{section.columns.map(([key, label]) => <th key={key}>{label}</th>)}</tr>
+            <tr><th>{section.dateLabel ?? "접수 일시"}</th>{section.columns.map(([key, label]) => <th key={key}>{label}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((row) => (

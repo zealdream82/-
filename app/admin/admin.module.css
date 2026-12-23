@@ -16,7 +16,7 @@
 .actions{display:flex;gap:8px}
 .actions a,.actions button,.toolbar button{display:inline-block;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer}
 .toolbar button:disabled{opacity:.5;cursor:default}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 20px}
 .card,.cardOn{text-align:left;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px 22px;color:var(--sub);font-size:14px;font-weight:700}
 .cardOn{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
 .card strong,.cardOn strong{display:block;margin-top:4px;font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
@@ -46,4 +46,4 @@
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px;display:flex;flex-direction:column}
 .panel h3{font-size:16px;font-weight:800;color:var(--ink)}
 @media (max-width:720px){.today,.accountForms{grid-template-columns:1fr}}
-@media (max-width:560px){.cards{gap:8px}.card,.cardOn{padding:14px 12px;font-size:12px}.card strong,.cardOn strong{font-size:24px}}
+@media (max-width:560px){.cards{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.card,.cardOn{padding:14px 12px;font-size:12px}.card strong,.cardOn strong{font-size:24px}}
