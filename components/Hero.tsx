@@ -3,7 +3,7 @@ export default function Hero() {
     <header className="hero" id="top">
       <div className="wrap">
         <div className="reveal">
-          <span className="pill"><i>NEW</i>2026 예비창업패키지 선정 · 맞춤 영양 O2O</span>
+          <span className="pill"><i>NEW</i>식사 후 바로 받는 맞춤 영양 한 포</span>
           <h1>사놓고 안 먹는 영양제는<br />이제 그만.<br /><em>밥 먹은 그 자리에서</em><br />나에게 맞는 한 포.</h1>
           <p className="lead">식당, 편의점, 구내식당 — 식사가 있는 곳 어디든. 밀접 키오스크에 휴대폰을 태그하면 오늘 내 몸에 필요한 영양제가 1포로 즉석 조제돼 나옵니다. 챙겨 다닐 필요도, 쌓아둘 필요도 없어요.</p>
           <div className="hero-cta">
