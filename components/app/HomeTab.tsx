@@ -33,7 +33,7 @@ export default function HomeTab({ app }: { app: Demo }) {
   return (
     <>
       <div className={s.demoNote}>
-        출시 전 체험 화면이에요. 실제 결제와 수령은 되지 않아요. <a href="/#waitlist">출시 알림 받기</a>
+        출시 전 체험 화면이에요. 실제 결제와 수령은 되지 않아요. 루틴과 컨디션 등 이용 기록은 이름 없이 저장되며 서비스 개선에 쓰여요. <a href="/#waitlist">출시 알림 받기</a>
       </div>
 
       <div className={s.status}>

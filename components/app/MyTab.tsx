@@ -10,13 +10,12 @@ const DAY = 24 * 60 * 60 * 1000;
 function Records({ app }: { app: Demo }) {
   const [monthly, setMonthly] = useState(false);
   const { level } = app;
-  // 오늘을 마지막 칸으로 하는 최근 7일. 연속 기록만큼 어제까지 채워 둡니다.
+  // 오늘을 마지막 칸으로 하는 최근 7일. 하나라도 챙긴 날을 채웁니다.
   const days = Array.from({ length: 7 }, (_, i) => ({
     label: new Intl.DateTimeFormat("ko-KR", { weekday: "short", timeZone: "Asia/Seoul" }).format(Date.now() - (6 - i) * DAY),
-    ok: i === 6 ? app.percent === 100 : i >= 6 - app.streak,
+    ok: app.days[23 + i],
   }));
-  const done = days.filter((d) => d.ok).length;
-  const percent = monthly ? Math.round(((done + 12) / 30) * 100) : Math.round((done / 7) * 100);
+  const percent = Math.round((monthly ? app.days.filter(Boolean).length / 30 : days.filter((d) => d.ok).length / 7) * 100);
 
   return (
     <>
@@ -62,6 +61,7 @@ function Records({ app }: { app: Demo }) {
 
       <div className={s.sectionHead}><h2>복용 타임라인</h2><span className={s.entries}>{app.timeline.length} ENTRIES</span></div>
       <div className={s.card}>
+        {!app.timeline.length && <p className={s.empty}>아직 기록이 없어요.</p>}
         {app.timeline.map((t) => (
           <div key={t.id} className={s.line}>
             <div><b>{t.source}</b><small>{t.detail}</small></div>

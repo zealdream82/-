@@ -21,7 +21,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
-// 체험 화면 중 유일하게 실제로 접수되는 폼입니다. (Supabase restaurant_recommendations)
+// 연락처를 받는 폼이라 앱 이용 기록과 따로 접수합니다. (Supabase restaurant_recommendations)
 function PlaceForm({ app }: { app: Demo }) {
   const [category, setCategory] = useState(PLACE_CATEGORIES[0]);
   const [sending, setSending] = useState(false);
@@ -85,10 +85,10 @@ function Gift({ app }: { app: Demo }) {
           <strong>{won(g.price)}원{g.save && <small>{g.save}</small>}</strong>
         </button>
       ))}
-      <button type="button" className={s.primary} onClick={() => { app.closeSheet(); app.showToast("체험 화면이라 결제되지 않아요. 출시 후 만나요!"); }}>
-        <Icon name="gift" size={20} />{won(GIFTS[selected].price)}원 결제 및 초대
+      <button type="button" className={s.primary} disabled={app.pending} onClick={() => app.chooseGift(selected)}>
+        <Icon name="gift" size={20} />{won(GIFTS[selected].price)}원 선물 관심 등록
       </button>
-      <p className={s.hint}>체험 화면이라 실제로 결제되지 않아요.</p>
+      <p className={s.hint}>체험 화면이라 결제나 초대는 되지 않고, 고른 상품만 저장돼요.</p>
     </div>
   );
 }
@@ -100,17 +100,14 @@ function Manual({ app }: { app: Demo }) {
       onSubmit={(e) => {
         e.preventDefault();
         const name = String(new FormData(e.currentTarget).get("name")).trim();
-        if (!name) return;
-        app.record("수동 기록", name, 15);
-        app.closeSheet();
-        app.showToast(`${name} 기록 완료 +15P`);
+        if (name) app.addManual(name);
       }}
     >
       <h2>복용 수동 기록</h2>
       <p>집에 있는 영양제를 드셨다면 기록해주세요.</p>
       <label htmlFor="manual-name">영양제 이름</label>
       <input id="manual-name" name="name" maxLength={40} required placeholder="예: 종합비타민, 유산균" />
-      <button type="submit" className={s.primary}>기록하기</button>
+      <button type="submit" className={s.primary} disabled={app.pending}>기록하기</button>
     </form>
   );
 }
@@ -127,7 +124,7 @@ export default function Sheets({ app }: { app: Demo }) {
           <h2>지갑 충전</h2>
           <p>현재 체험용 잔액 {won(app.wallet)}원. 실제로 결제되지 않아요.</p>
           <div className={s.amounts}>
-            {[10000, 30000, 50000, 100000].map((amount) => <button key={amount} type="button" onClick={() => app.charge(amount)}>+{won(amount)}원</button>)}
+            {[10000, 30000, 50000, 100000].map((amount) => <button key={amount} type="button" disabled={app.pending} onClick={() => app.charge(amount)}>+{won(amount)}원</button>)}
           </div>
         </div>
       </Sheet>

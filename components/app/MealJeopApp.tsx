@@ -9,6 +9,7 @@ import Sheets, { Vending } from "./Sheets";
 import SocialTab from "./SocialTab";
 import s from "./app.module.css";
 import { useDemo, type Tab } from "./useDemo";
+import type { AppState } from "@/lib/app-state";
 
 const NAV: [Tab, IconName, string][] = [
   ["home", "home", "홈"],
@@ -19,8 +20,8 @@ const NAV: [Tab, IconName, string][] = [
 
 const DARK_KEY = "mealjeop-dark";
 
-export default function MealJeopApp() {
-  const app = useDemo();
+export default function MealJeopApp({ initial }: { initial: AppState }) {
+  const app = useDemo(initial);
   const [dark, setDark] = useState(false);
   const main = useRef<HTMLElement>(null);
 
