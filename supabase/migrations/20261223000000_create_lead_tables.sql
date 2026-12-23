@@ -30,7 +30,7 @@ create table public.partner_inquiries (
 );
 
 -- 연락처가 담기므로 외부에서는 "추가"만 허용하고 조회·수정·삭제는 막습니다.
--- 접수 내역은 Supabase 대시보드의 Table Editor 에서 확인하세요.
+-- 접수 내역은 /admin 또는 Supabase 대시보드의 Table Editor 에서 확인하세요.
 alter table public.registrations enable row level security;
 alter table public.restaurant_recommendations enable row level security;
 alter table public.partner_inquiries enable row level security;
@@ -40,6 +40,9 @@ revoke all on public.registrations, public.restaurant_recommendations, public.pa
 grant insert (name, location, contact) on public.registrations to anon;
 grant insert (restaurant_name, restaurant_location, contact) on public.restaurant_recommendations to anon;
 grant insert (business_name, business_type, location, contact) on public.partner_inquiries to anon;
+
+-- /admin 이 서버에서 secret key 로 조회합니다.
+grant select on public.registrations, public.restaurant_recommendations, public.partner_inquiries to service_role;
 
 create policy "anon can insert" on public.registrations for insert to anon with check (true);
 create policy "anon can insert" on public.restaurant_recommendations for insert to anon with check (true);

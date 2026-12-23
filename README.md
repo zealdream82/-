@@ -19,7 +19,7 @@ npm run dev
 ## Supabase 설정
 
 1. Supabase SQL Editor 에서 `supabase/migrations/` 의 SQL 을 한 번 실행합니다.
-2. Vercel 프로젝트 환경변수에 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` 를 등록하고 다시 배포합니다.
+2. Vercel 프로젝트 환경변수에 `.env.example` 의 값들을 등록하고 다시 배포합니다.
 
 | 폼 | 테이블 |
 | --- | --- |
@@ -27,4 +27,6 @@ npm run dev
 | 식당 추천 | `restaurant_recommendations` |
 | 설치 · 입점 문의 | `partner_inquiries` |
 
-외부에서는 추가만 가능하며, 접수 내역은 Supabase 대시보드의 Table Editor 에서 확인합니다.
+외부에서는 추가만 가능하며, 접수 내역은 `/admin` 에서 로그인해 확인합니다.
+
+이 저장소는 공개 상태이므로 관리자 비밀번호와 secret key 는 코드에 적지 말고 환경변수로만 관리하세요.
