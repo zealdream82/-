@@ -1,18 +1,22 @@
 .center{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--soft)}
 .login{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:36px 32px;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .login h1{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-bottom:12px}
-.login label{font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 7px}
-.login input,.toolbar input{padding:13px 15px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-size:15px;color:var(--ink)}
-.login button{margin-top:24px}
+.login label,.panel label{font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 7px}
+.login input,.toolbar input,.panel input{padding:13px 15px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;font-size:15px;color:var(--ink)}
+.login button,.panel button{margin-top:24px}
 .error{margin-top:14px;font-size:13.5px;font-weight:700;color:#B42318}
 .page{min-height:100vh;background:var(--soft);padding:32px max(16px,calc((100% - 1100px)/2)) 64px}
 .header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .header h1{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
-.today{margin-top:2px;font-size:14px;font-weight:600;color:var(--sub)}
+.today{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.today div{background:var(--navy);color:#fff;border-radius:var(--r-md);padding:20px 22px}
+.today span{display:block;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6)}
+.today strong{display:block;margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.today small{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.7)}
 .actions{display:flex;gap:8px}
 .actions a,.actions button,.toolbar button{display:inline-block;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer}
 .toolbar button:disabled{opacity:.5;cursor:default}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 20px}
 .card,.cardOn{text-align:left;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);padding:20px 22px;color:var(--sub);font-size:14px;font-weight:700}
 .cardOn{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
 .card strong,.cardOn strong{display:block;margin-top:4px;font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
@@ -28,4 +32,18 @@
 .tableWrap td{color:var(--ink)}
 .tableWrap tr:last-child td{border-bottom:none}
 .empty{padding:48px 16px;text-align:center;color:var(--sub);font-size:14px}
+.ok{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--green-deep)}
+.accounts{padding:48px 0 0}
+.accounts h2{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:14px}
+.accountList{list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r-md)}
+.accountList li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 18px;border-bottom:1px solid var(--line)}
+.accountList li:last-child{border-bottom:none}
+.accountList b{color:var(--ink);font-size:15px}
+.accountList em{font-style:normal;margin-left:8px;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--green-deep);background:var(--green-soft)}
+.accountList small{margin-left:10px;font-size:13px;color:var(--sub)}
+.accountList button{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:#B42318;cursor:pointer}
+.accountForms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px;display:flex;flex-direction:column}
+.panel h3{font-size:16px;font-weight:800;color:var(--ink)}
+@media (max-width:720px){.today,.accountForms{grid-template-columns:1fr}}
 @media (max-width:560px){.cards{gap:8px}.card,.cardOn{padding:14px 12px;font-size:12px}.card strong,.cardOn strong{font-size:24px}}

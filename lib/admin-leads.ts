@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { supabaseAdmin } from "./supabase-admin";
 
 export const ROW_LIMIT = 1000;
 
@@ -25,11 +25,9 @@ export type LeadRow = Record<string, string>;
 export type LeadSection = (typeof SECTIONS)[number] & { total: number; rows: LeadRow[] };
 
 export async function loadLeads(): Promise<{ sections: LeadSection[] } | { error: string }> {
-  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) return { error: "Supabase가 아직 연결되지 않았습니다. Vercel 환경변수 SUPABASE_URL과 SUPABASE_SECRET_KEY를 등록해주세요." };
+  const supabase = supabaseAdmin();
+  if (!supabase) return { error: "Supabase가 아직 연결되지 않았습니다. Vercel 환경변수 SUPABASE_URL과 SUPABASE_SECRET_KEY를 등록해주세요." };
 
-  const supabase = createClient(url, key, { auth: { persistSession: false } });
   const results = await Promise.all(
     SECTIONS.map((s) =>
       supabase.from(s.table).select("*", { count: "exact" }).order("created_at", { ascending: false }).limit(ROW_LIMIT),
