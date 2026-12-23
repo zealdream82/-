@@ -15,9 +15,18 @@ import SvgDefs from "@/components/SvgDefs";
 import Toast from "@/components/Toast";
 import Waitlist from "@/components/Waitlist";
 
+// 설치한 앱에서 메인(/)으로 들어오면 화면이 그려지기 전에 앱 화면으로 보냅니다.
+// 앱 안의 "홈페이지 보기"나 /#waitlist 같은 링크로 온 경우에는 홈페이지를 그대로 보여줍니다.
+const OPEN_APP = `(function(){
+  var installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var fromApp = document.referrer.indexOf(location.origin + "/app") === 0;
+  if (installed && !location.hash && !fromApp) location.replace("/app");
+})()`;
+
 export default function Page() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: OPEN_APP }} />
       <SvgDefs />
       <Nav />
       <Hero />
