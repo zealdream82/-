@@ -7,6 +7,7 @@ export const LEAD_FORMS = {
   recommend: {
     table: "restaurant_recommendations",
     fields: { restaurant_name: 100, restaurant_location: 150, contact: 20 },
+    optional: { category: 10, reason: 300 },
   },
   partner: {
     table: "partner_inquiries",
@@ -31,6 +32,12 @@ export function parseLead(input: unknown) {
     const value = typeof raw === "string" ? raw.trim() : "";
     if (!value || value.length > max) return null;
     row[field] = value;
+  }
+  for (const [field, max] of Object.entries("optional" in form ? form.optional : {})) {
+    const raw = (values as Record<string, unknown>)[field];
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (value.length > max) return null;
+    if (value) row[field] = value;
   }
   if (row.business_type && !BUSINESS_TYPES.includes(row.business_type)) return null;
   return { table: form.table, row };

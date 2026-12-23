@@ -12,7 +12,7 @@ export const SECTIONS = [
   {
     table: "restaurant_recommendations",
     title: "식당 추천",
-    columns: [["restaurant_name", "식당명"], ["restaurant_location", "위치"], ["contact", "연락처"]],
+    columns: [["restaurant_name", "식당명"], ["restaurant_location", "위치"], ["contact", "연락처"], ["category", "분류"], ["reason", "추천 이유"]],
   },
   {
     table: "partner_inquiries",
@@ -21,7 +21,7 @@ export const SECTIONS = [
   },
 ];
 
-export type LeadRow = Record<string, string>;
+export type LeadRow = Record<string, string | null> & { id: string; created_at: string };
 export type LeadSection = (typeof SECTIONS)[number] & { total: number; rows: LeadRow[] };
 
 export async function loadLeads(): Promise<{ sections: LeadSection[] } | { error: string }> {

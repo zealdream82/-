@@ -79,6 +79,7 @@ export default function AppShowcase() {
                 </button>
               ))}
             </div>
+            <a href="/app" className="btn btn-line" style={{ marginTop: "18px" }}>앱 화면 체험하기 →</a>
           </div>
           <div className="phone-stage reveal">
             <div className="phone">

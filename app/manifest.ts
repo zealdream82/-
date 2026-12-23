@@ -7,7 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "밀접",
     description: "식사 후, 나에게 맞는 맞춤 영양제 한 포",
     lang: "ko",
-    start_url: "/",
+    // 설치한 앱은 홍보 페이지가 아닌 앱 화면으로 엽니다.
+    start_url: "/app",
     scope: "/",
     display: "standalone",
     background_color: "#FFFFFF",

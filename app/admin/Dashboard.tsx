@@ -13,7 +13,7 @@ const csvCell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}`
 function downloadCsv({ table, columns, rows }: LeadSection) {
   const lines = [
     ["접수 일시", ...columns.map(([, label]) => label)],
-    ...rows.map((row) => [formatDate(row.created_at), ...columns.map(([key]) => row[key])]),
+    ...rows.map((row) => [formatDate(row.created_at), ...columns.map(([key]) => row[key] ?? "")]),
   ];
   const csv = "\uFEFF" + lines.map((line) => line.map(csvCell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -29,7 +29,7 @@ export default function Dashboard({ sections, rowLimit }: { sections: LeadSectio
   const [query, setQuery] = useState("");
   const section = sections[active];
   const keyword = query.trim().toLowerCase();
-  const rows = section.rows.filter((row) => section.columns.some(([key]) => row[key].toLowerCase().includes(keyword)));
+  const rows = section.rows.filter((row) => section.columns.some(([key]) => (row[key] ?? "").toLowerCase().includes(keyword)));
 
   return (
     <>

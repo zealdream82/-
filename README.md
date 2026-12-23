@@ -13,6 +13,7 @@ npm run dev
 ## 구조
 
 - `app/page.tsx` 섹션 조립, `components/` 섹션별 컴포넌트, `app/globals.css` 스타일
+- `app/app/page.tsx`, `components/app/` 설치한 PWA 가 여는 앱 체험 화면 (예시 데이터, 설치 장소 추천만 실제 접수)
 - `app/api/leads/route.ts` 폼 저장 API, `lib/leads.ts` 폼별 테이블·필드 정의
 - `supabase/migrations/` 테이블과 RLS 정책
 
