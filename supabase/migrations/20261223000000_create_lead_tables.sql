@@ -1,5 +1,5 @@
 -- 밀접 홈페이지 폼 저장 테이블
--- Supabase 대시보드 > SQL Editor 에 붙여넣어 한 번 실행하세요.
+-- Supabase 프로젝트에 적용 완료 (2026-12-23). 새 프로젝트로 옮길 때만 다시 실행하세요.
 
 -- 출시 알림 신청
 create table public.registrations (

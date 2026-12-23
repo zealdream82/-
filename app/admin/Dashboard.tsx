@@ -12,8 +12,8 @@ const csvCell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}`
 
 function downloadCsv({ table, columns, rows }: LeadSection) {
   const lines = [
-    [...columns.map(([, label]) => label), "접수 일시"],
-    ...rows.map((row) => [...columns.map(([key]) => row[key]), formatDate(row.created_at)]),
+    ["접수 일시", ...columns.map(([, label]) => label)],
+    ...rows.map((row) => [formatDate(row.created_at), ...columns.map(([key]) => row[key])]),
   ];
   const csv = "\uFEFF" + lines.map((line) => line.map(csvCell).join(",")).join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -49,11 +49,11 @@ export default function Dashboard({ sections, rowLimit }: { sections: LeadSectio
       <div className={styles.tableWrap}>
         <table>
           <thead>
-            <tr>{section.columns.map(([key, label]) => <th key={key}>{label}</th>)}<th>접수 일시</th></tr>
+            <tr><th>접수 일시</th>{section.columns.map(([key, label]) => <th key={key}>{label}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.id}>{section.columns.map(([key]) => <td key={key}>{row[key]}</td>)}<td>{formatDate(row.created_at)}</td></tr>
+              <tr key={row.id}><td>{formatDate(row.created_at)}</td>{section.columns.map(([key]) => <td key={key}>{row[key]}</td>)}</tr>
             ))}
           </tbody>
         </table>

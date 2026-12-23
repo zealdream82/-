@@ -15,10 +15,14 @@ export default async function AdminPage() {
   if (!(await isAdmin())) return <main className={styles.center}><LoginForm /></main>;
 
   const result = await loadLeads();
+  const today = new Intl.DateTimeFormat("ko-KR", { dateStyle: "full", timeZone: "Asia/Seoul" }).format(new Date());
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <h1>밀접 관리자</h1>
+        <div>
+          <h1>밀접 관리자</h1>
+          <p className={styles.today}>{today}</p>
+        </div>
         <div className={styles.actions}>
           <a href="/">홈페이지</a>
           <a href="/admin">새로고침</a>
