@@ -16,9 +16,9 @@ export default function Footer() {
           </a>
           <p>식사가 있는 모든 공간을 건강의 거점으로.<br />맞춤형 건강기능식품 O2O 디스펜싱 플랫폼</p>
           <p className="legal">
-            상호 밀접(MealJeop) · 대표 [대표자명] · 사업자등록번호 [준비 중]
+            상호 밀접(MealJeop) · 대표 최성우 · 사업자등록번호 준비 중
             <br />
-            문의 [이메일 주소] · © 2026 MealJeop. All rights reserved.
+            문의 <a href="mailto:zealdream@gmail.com">zealdream@gmail.com</a> · © 2026 MealJeop. All rights reserved.
             <br />
             건강기능식품은 질병의 예방 및 치료를 위한 의약품이 아닙니다.
           </p>
