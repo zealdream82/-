@@ -5,13 +5,13 @@ import { HomeView, MapView, MyView, SocialView } from "./PhoneViews";
 
 const TABS = [
   {
-    id: "home", icon: "#i-nfc", label: "HOME", title: "자판기 태그하고 즉시 수령",
-    text: "오늘의 컨디션을 체크하면 AI가 믹스를 바로 재구성해요. 키오스크에 태그하면 대기 중인 루틴이 한 번에 조제됩니다.",
+    id: "home", icon: "#i-nfc", label: "HOME", title: "디스펜서에 태그하고 바로 수령",
+    text: "오늘의 컨디션을 체크하면 추천 조합에 반영돼요. 디스펜서에 태그하면 전문가가 확정한 루틴이 한 포에 담겨 나옵니다.",
     navIcon: "#i-home", navLabel: "홈", View: HomeView,
   },
   {
-    id: "map", icon: "#i-pin", label: "NEARBY", title: "내 주변 밀접 키오스크 찾기",
-    text: "가까운 제휴 식당·편의점의 키오스크 위치와 재고, 혼잡도를 확인하세요. 내 건강 프로필에 맞는 식당도 추천해 드려요.",
+    id: "map", icon: "#i-pin", label: "NEARBY", title: "내 주변 밀접 디스펜서 찾기",
+    text: "가까운 제휴 식당·편의점의 디스펜서 위치와 재고, 혼잡도를 확인하세요. 내 건강 프로필에 맞는 식당도 추천해 드려요.",
     navIcon: "#i-pin", navLabel: "주변 찾기", View: MapView,
   },
   {
@@ -108,6 +108,7 @@ export default function AppShowcase() {
                 </div>
               </div>
             </div>
+            <p className="phone-note">개발 중인 앱의 예시 화면이에요. 매장과 친구, 기록은 가상입니다.</p>
           </div>
         </div>
       </div>

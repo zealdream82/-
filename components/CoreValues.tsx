@@ -6,7 +6,7 @@ export default function CoreValues() {
         <div className="val-grid">
           <div className="val reveal">
             <div className="vis">
-              <svg viewBox="0 0 270 170" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="식당 평면도 위 키오스크 위치">
+              <svg viewBox="0 0 270 170" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="식당 평면도 위 디스펜서 위치">
                 <rect width="270" height="170" fill="url(#dotgrid)" opacity=".8" />
                 <g stroke="#B5C0B9" strokeWidth=".8" fill="none">
                   <path d="M7 13V7h6" />
@@ -57,18 +57,18 @@ export default function CoreValues() {
                 <rect x="139" y="31" width="14" height="11" rx="2" fill="#0F1923" />
                 <rect x="141.5" y="33" width="9" height="4.4" rx="1" fill="#19C158" />
                 <text x="164" y="35" fontFamily="Pretendard,sans-serif" fontSize="5.6" fontWeight="800" fill="#0F1923">K-01</text>
-                <text x="164" y="42" fontFamily="Pretendard,sans-serif" fontSize="4.4" letterSpacing=".6" fill="#C8922A">MEALJEOP KIOSK</text>
+                <text x="164" y="42" fontFamily="Pretendard,sans-serif" fontSize="4.4" letterSpacing=".6" fill="#C8922A">DISPENSER</text>
                 <path d="M101 117C122 108 134 78 145 51" stroke="#C8922A" strokeWidth="1" fill="none" strokeDasharray="3 2.4" />
                 <path d="M141.6 54.4 145 50.4l1.6 5" stroke="#C8922A" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                 <text x="112" y="100" fontFamily="Pretendard,sans-serif" fontSize="4.4" letterSpacing=".6" fill="#C8922A" transform="rotate(-58 112 100)">
-                  AFTER MEAL
+                  AT MEALTIME
                 </text>
               </svg>
             </div>
             <div className="body">
               <div className="en">{"Space & Vitality"}</div>
               <h3>식사하는 모든 공간을<br />건강의 거점으로</h3>
-              <p>식당·편의점·구내식당이 곧 영양 루틴이 이어지는 장소가 됩니다.</p>
+              <p>구내식당에서 시작해 동네 식당과 편의점까지. 생활 반경 어디서 먹어도 내 영양 루틴이 이어지게 합니다.</p>
             </div>
           </div>
           <div className="val reveal">
@@ -246,9 +246,9 @@ export default function CoreValues() {
               </svg>
             </div>
             <div className="body">
-              <div className="en">Pure Identity</div>
-              <h3>첨가물은 최소로,<br />성분은 투명하게</h3>
-              <p>필요한 성분만 담고, 무엇이 얼마나 들었는지 앱에서 그대로 확인할 수 있어요.</p>
+              <div className="en">Clear Label</div>
+              <h3>익숙한 브랜드로,<br />성분은 투명하게</h3>
+              <p>사람들이 많이 찾는 브랜드의 제품으로 시작하고, 무엇이 얼마나 들었는지 앱에서 보여드립니다.</p>
             </div>
           </div>
           <div className="val reveal">
@@ -339,8 +339,8 @@ export default function CoreValues() {
             </div>
             <div className="body">
               <div className="en">Individual Sealing</div>
-              <h3>수령 직전 조제,<br />1포 단위 위생 밀봉</h3>
-              <p>카트리지에서 필요한 만큼만 꺼내 바로 밀봉해 가장 신선한 상태로 전달합니다.</p>
+              <h3>수령 직전 소분,<br />1포 단위 위생 밀봉</h3>
+              <p>카트리지에서 필요한 만큼만 꺼내 바로 한 포로 밀봉합니다.</p>
             </div>
           </div>
         </div>

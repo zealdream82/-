@@ -1,6 +1,6 @@
 # 밀접 (MealJeop) 홈페이지
 
-식당 키오스크 맞춤 영양제 서비스 '밀접'의 랜딩 페이지. Next.js(App Router) + Supabase, Vercel 배포.
+식당 디스펜서 맞춤 영양제 서비스 '밀접'의 랜딩 페이지. Next.js(App Router) + Supabase, Vercel 배포.
 
 ## 실행
 

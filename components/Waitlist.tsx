@@ -19,7 +19,7 @@ export default function Waitlist() {
             >
               <div className="eyebrow">Notify me</div>
               <h3>내 주변에 밀접이 생기면<br />알려드릴게요.</h3>
-              <p className="d">주로 생활하는 직장이나 집 근처에 키오스크가 설치되면 가장 먼저 알림을 보내드립니다.</p>
+              <p className="d">주로 생활하는 직장이나 집 근처에 디스펜서가 설치되면 가장 먼저 알림을 보내드립니다.</p>
               <span className="gift"><svg className="ico" aria-hidden="true"><use href="#i-gift" /></svg>알림 신청 시 런칭 후 3일치 맞춤 영양제 이용권</span>
               <div className="field"><label htmlFor="nName">이름</label><input id="nName" name="name" maxLength={50} required placeholder="홍길동" /></div>
               <div className="field"><label htmlFor="nArea">주요 생활 지역 (직장 / 집)</label><input id="nArea" name="location" maxLength={100} required placeholder="예: 강남구 역삼동" /></div>

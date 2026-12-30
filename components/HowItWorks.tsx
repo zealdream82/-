@@ -5,7 +5,7 @@ export default function HowItWorks() {
         <div className="sec-head center reveal">
           <div className="eyebrow">How it works</div>
           <h2 className="h2">분석부터 수령까지, 4단계</h2>
-          <p className="lead">한 번 설계해 두면, 다음부터는 밥 먹고 태그 한 번이면 끝.</p>
+          <p className="lead">한 번 설계해 두면, 다음부터는 식사 자리에서 태그 한 번이면 끝.</p>
         </div>
         <div className="steps">
           <div className="step reveal">
@@ -94,13 +94,13 @@ export default function HowItWorks() {
               </svg>
             </div>
             <h3>전문가 상담으로 확정</h3>
-            <p>맞춤형 건강기능식품 제도에 따른 전문가 상담을 거쳐 아침·점심·저녁 루틴을 확정합니다.</p>
-            <span className="meta">관련 법령 절차 준수</span>
+            <p>영양사·약사 등 관리사가 분석 결과를 검토하고 상담해 아침·점심·저녁 루틴을 확정합니다.</p>
+            <span className="meta">앱에서 비대면으로</span>
           </div>
           <div className="step reveal">
             <div className="no">STEP 03</div>
             <div className="ill">
-              <svg viewBox="0 0 220 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="휴대폰을 키오스크에 태그하는 모습">
+              <svg viewBox="0 0 220 120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="휴대폰을 디스펜서에 태그하는 모습">
                 <rect width="220" height="120" fill="url(#dotgrid)" opacity=".8" />
                 <g stroke="#B5C0B9" strokeWidth=".8" fill="none">
                   <path d="M7 13V7h6" />
@@ -142,8 +142,8 @@ export default function HowItWorks() {
                 </text>
               </svg>
             </div>
-            <h3>식사 후 휴대폰 태그</h3>
-            <p>제휴 식당·오피스의 밀접 키오스크에 태그하면 본인 인증과 결제가 한 번에 진행돼요.</p>
+            <h3>식사 자리에서 휴대폰 태그</h3>
+            <p>구내식당·식당·편의점의 밀접 디스펜서에 태그하면 본인 인증과 결제가 한 번에 진행돼요.</p>
             <span className="meta">선불 월렛에서 1회분 차감</span>
           </div>
           <div className="step reveal">

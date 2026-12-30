@@ -51,7 +51,7 @@ export default function Quiz() {
   const next = () => {
     if (step === 0 && (!answers.sex.length || !answers.age.length)) return showToast("성별과 연령대를 선택해주세요");
     if (step === 1 && !answers.concern.length) return showToast("하나 이상 선택해주세요");
-    if (step === 2 && !answers.meal.length) return showToast("점심 식사 장소를 선택해주세요");
+    if (step === 2 && !answers.meal.length) return showToast("식사 장소를 선택해주세요");
     setStep(step + 1);
   };
   const restart = () => {
@@ -107,8 +107,8 @@ export default function Quiz() {
 
           {step === 2 && (
             <div className="q-pane on" key="2">
-              <h3>평일 점심은<br />주로 어디서 드세요?</h3>
-              <Options options={["회사 구내식당", "회사 근처 식당", "편의점", "집 · 도시락"]} style={{ marginTop: "22px" }} {...bind("meal")} />
+              <h3>평일 식사는<br />주로 어디서 하세요?</h3>
+              <Options options={["회사 구내식당", "학생식당", "회사·학교 근처 식당", "편의점", "집 · 도시락"]} style={{ marginTop: "22px" }} {...bind("meal")} />
               <div className="q"><span>Q.</span> 지금 영양제를 드시고 계신가요?</div>
               <Options options={["매일 챙겨 먹어요", "사놓고 자주 잊어요", "아직 안 먹어요"]} {...bind("now")} />
               <div className="q-nav">
