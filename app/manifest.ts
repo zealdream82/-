@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "밀접 (MealJeop)",
     short_name: "밀접",
-    description: "식사 후, 나에게 맞는 맞춤 영양제 한 포",
+    description: "밥 먹는 자리마다, 나에게 맞는 영양제 한 포",
     lang: "ko",
     // 설치한 앱은 홍보 페이지가 아닌 앱 화면으로 엽니다.
     start_url: "/app",

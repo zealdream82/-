@@ -3,9 +3,9 @@ import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "밀접 (MealJeop) | 식사 후, 나에게 맞는 한 포",
+  title: "밀접 (MealJeop) | 밥 먹는 자리마다, 나에게 맞는 한 포",
   description:
-    "식당·편의점·구내식당에 설치된 밀접 키오스크에서 식사 후 나에게 맞는 맞춤형 영양제를 1포 단위로 즉석 조제해 받아가세요.",
+    "아침·점심·저녁, 식사하는 자리의 밀접 디스펜서에서 나에게 맞는 영양제 1회분을 한 포로 받는 서비스를 준비하고 있습니다.",
   appleWebApp: { capable: true, title: "밀접", statusBarStyle: "default" },
   // Next는 표준 태그만 출력하므로 구형 iOS용 태그를 따로 넣습니다.
   other: { "apple-mobile-web-app-capable": "yes" },

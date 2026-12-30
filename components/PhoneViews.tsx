@@ -22,7 +22,7 @@ export function HomeView() {
       </div>
       <div className="c">
         <div className="ct">오늘의 컨디션 체크</div>
-        <div className="cs">고민을 선택하면 오늘 믹스에 바로 반영돼요</div>
+        <div className="cs">고민을 선택하면 추천 조합에 반영돼요</div>
         <div className="chips">
           <span className="chip on">{" 만성 피로"}</span>
           <span className="chip">{" 눈의 피로"}</span>
@@ -30,10 +30,10 @@ export function HomeView() {
           <span className="chip on">{" 스트레스"}</span>
         </div>
         <div style={{ marginTop: "8px", padding: "7px 9px", borderRadius: "9px", background: "var(--green-soft)", color: "var(--green-deep)", fontSize: "9px", fontWeight: "700" }}>
-          {" AI가 2개 고민을 반영해 오늘의 믹스를 재구성했어요"}
+          {" 고민 2개를 추천 조합에 반영했어요"}
         </div>
       </div>
-      <div className="gbtn"><svg className="ico" aria-hidden="true"><use href="#i-nfc" /></svg>자판기 태그하고 수령하기<i>3정 대기</i></div>
+      <div className="gbtn"><svg className="ico" aria-hidden="true"><use href="#i-nfc" /></svg>디스펜서 태그하고 수령하기<i>3정 대기</i></div>
       <div className="c">
         <div className="ct">{" 오늘의 루틴 "}<span style={{ float: "right", fontSize: "9.5px", color: "var(--sub)" }}>2/5 완료</span></div>
         <div className="slot" style={{ color: "#19C158" }}>{" 점심"}</div>
@@ -47,7 +47,7 @@ export function HomeView() {
           <span className="e"><svg viewBox="0 0 44 18" aria-hidden="true"><use href="#cap-navy" /></svg></span>
           <span className="n">
             {"코엔자임 Q10 "}
-            <span style={{ fontSize: "7.5px", color: "#8B5CF6", background: "#F1EBFE", padding: "1px 5px", borderRadius: "5px" }}>AI 추가</span>
+            <span style={{ fontSize: "7.5px", color: "#8B5CF6", background: "#F1EBFE", padding: "1px 5px", borderRadius: "5px" }}>추천</span>
             <small>세포 에너지 생성</small>
           </span>
         </div>
@@ -59,7 +59,7 @@ export function HomeView() {
 export function MapView() {
   return (
     <div className="sc">
-      <div className="seg"><div className="on">{" 자판기 찾기"}</div><div>{" 맛집 추천"}</div></div>
+      <div className="seg"><div className="on">{" 디스펜서 찾기"}</div><div>{" 맛집 추천"}</div></div>
       <div className="map">
         <svg width="100%" height="100%" style={{ position: "absolute", inset: "0", opacity: ".6" }}>
           <path d="M -10 50 Q 90 25 160 70 T 320 55" stroke="#fff" strokeWidth="12" fill="none" />
@@ -85,8 +85,8 @@ export function MapView() {
       <div className="c mrow">
         <span className="ic"><svg className="ico" aria-hidden="true"><use href="#i-kiosk" /></svg></span>
         <div className="t">
-          <b>샐러디 강남점</b>
-          <small>서울 강남구 강남대로 123</small>
+          <b>초록샐러드 강남점</b>
+          <small>서울 강남구 강남대로</small>
           <div>
             <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green-deep)" }}>재고 여유</span>
             <span className="tag" style={{ background: "var(--blue-soft)", color: "var(--blue)" }}>한산</span>
@@ -97,8 +97,8 @@ export function MapView() {
       <div className="c mrow">
         <span className="ic"><svg className="ico" aria-hidden="true"><use href="#i-kiosk" /></svg></span>
         <div className="t">
-          <b>위워크 선릉 2호점</b>
-          <small>서울 강남구 선릉로 521</small>
+          <b>선릉 공유오피스 라운지</b>
+          <small>서울 강남구 선릉로</small>
           <div>
             <span className="tag" style={{ background: "var(--red-soft)", color: "var(--red)" }}>일부 품절</span>
             <span className="tag" style={{ background: "var(--blue-soft)", color: "var(--blue)" }}>혼잡</span>
@@ -121,7 +121,7 @@ export function SocialView() {
             {" 3일째"}
           </span>
         </div>
-        <div className="cs" style={{ marginTop: "6px" }}>{"친구와 함께하면 섭취 성공률이 "}<b style={{ color: "var(--green-deep)" }}>2배</b>{" 올라가요!"}</div>
+        <div className="cs" style={{ marginTop: "6px" }}>친구와 함께 챙기면 이어가기 쉬워요!</div>
         <div className="week">
           <div><i>·</i>수</div>
           <div><i>·</i>목</div>
@@ -173,8 +173,8 @@ export function MyView() {
           <span style={{ float: "right", fontSize: "8px", letterSpacing: ".06em", color: "var(--sub)" }}>3 ENTRIES</span>
         </div>
         <div className="tl">
-          <div><b>밀접 스마트 자판기</b><small>{"맞춤 조제 팩 · 3정 · "}<b style={{ color: "var(--green-deep)" }}>+75P</b></small></div>
-          <div><b>밀접 스마트 자판기</b><small>{"아침 루틴 팩 · 2정 · "}<b style={{ color: "var(--green-deep)" }}>+50P</b></small></div>
+          <div><b>밀접 디스펜서</b><small>{"오늘의 루틴 팩 · 3정 · "}<b style={{ color: "var(--green-deep)" }}>+75P</b></small></div>
+          <div><b>밀접 디스펜서</b><small>{"아침 루틴 팩 · 2정 · "}<b style={{ color: "var(--green-deep)" }}>+50P</b></small></div>
           <div className="b"><b>수동 기록</b><small>{"유산균 (집 보관분) · "}<b style={{ color: "var(--green-deep)" }}>+15P</b></small></div>
         </div>
       </div>

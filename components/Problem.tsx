@@ -5,7 +5,8 @@ export default function Problem() {
         <div className="sec-head reveal">
           <div className="eyebrow">Why MealJeop</div>
           <h2 className="h2">영양제를 못 챙기는 건<br />의지가 약해서가 아닙니다.</h2>
-          <p className="lead">사는 순간과 먹는 순간이 너무 멀리 떨어져 있기 때문이에요. 밀접은 그 거리를 '식사 직후, 식탁 옆'으로 좁힙니다.</p>
+          <p className="lead">사는 순간과 먹는 순간이 너무 멀리 떨어져 있기 때문이에요. 밀접은 그 거리를 '식사하는 그 자리'로 좁힙니다.</p>
+          <p className="src">영양제를 사 본 31명 중 <b>24명</b>이 꾸준히 먹기 어렵다고 답했어요. <span>밀접 자체 설문, 2026년, 전체 응답 35명</span></p>
         </div>
         <div className="prob-grid">
           <div className="prob reveal">
